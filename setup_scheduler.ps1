@@ -1,4 +1,4 @@
-$python = 'D:\Mercor\mercor_sprints\sprint_3\.venv\Scripts\python.exe'
+$python = 'D:\Mercor\mercor_sprints\sprint_3\.venv\Scripts\pythonw.exe'
 $script = 'C:\projetos\Oowlish-time-traker\main.py'
 $days   = 'MON,TUE,WED,THU,FRI'
 
