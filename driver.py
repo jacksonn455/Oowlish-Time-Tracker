@@ -129,6 +129,8 @@ options = Options()
 options.add_argument('--headless=new')
 options.add_argument('--disable-gpu')
 options.add_argument('--no-sandbox')
+# /dev/shm is small on Linux servers; without this Chrome can crash on low-memory VMs.
+options.add_argument('--disable-dev-shm-usage')
 options.add_argument('--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.104 Safari/537.36')
 options.add_argument('--window-size=1250,1095')
 

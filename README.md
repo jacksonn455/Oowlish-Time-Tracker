@@ -4,7 +4,7 @@ This project automates clock-in and clock-out on Oowlish's TimeTrex system using
 
 ## Features
 - Automates login and punch (clock-in and clock-out) on the TimeTrex system
-- Automatic punch scheduling using Windows Task Scheduler
+- Automatic punch scheduling via cron on a Linux server (or Windows Task Scheduler)
 
 ## Project Structure
 - `main.py`: Main script to execute the punch automation
@@ -24,7 +24,26 @@ This project automates clock-in and clock-out on Oowlish's TimeTrex system using
 pip install -r requirements.txt
 ```
 
-## Automatic Scheduling Setup
+## Running on the Oracle server (recommended)
+
+The script runs headless, so it can live on the Oracle VM (Ubuntu 22.04) and punch without your PC being on.
+
+```bash
+git clone https://github.com/jacksonn455/Oowlish-Time-Tracker.git ~/oowlish-ponto
+cd ~/oowlish-ponto
+cp .env.example .env && nano .env      # set USER and PASSWORD
+bash deploy/setup_server.sh            # installs Chrome, venv, deps and the cron jobs
+.venv/bin/python main.py               # manual test
+```
+
+The cron jobs run Monday to Friday at 08:50, 12:00, 13:00 and 18:00 (Sao Paulo time; written in UTC in the crontab because the VM is in UTC). Logs go to `logs/ponto.log`.
+
+- Update: `git pull && bash deploy/setup_server.sh`
+- Remove the schedule: `bash deploy/install_cron.sh --remove`
+
+If you move to the server, run `./remove_scheduler.ps1` on Windows so the punch is not registered twice.
+
+## Automatic Scheduling Setup (Windows)
 
 1. Edit `main.py` to ensure your username and password are correct.
 2. Run the PowerShell script to create the scheduled tasks:

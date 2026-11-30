@@ -2,7 +2,6 @@ import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-import pyautogui
 
 
 class Ponto:
@@ -66,3 +65,5 @@ class Ponto:
             EC.element_to_be_clickable((By.ID, "context-button-save"))
         )
         save_btn.click()
+        # Give TimeTrex time to persist the punch before the browser is closed.
+        time.sleep(5)
