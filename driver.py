@@ -133,6 +133,10 @@ options.add_argument('--no-sandbox')
 options.add_argument('--disable-dev-shm-usage')
 options.add_argument('--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.104 Safari/537.36')
 options.add_argument('--window-size=1250,1095')
+# TimeTrex only answers on plain HTTP (port 443 times out). Recent Chrome versions enable
+# HTTPS-First by default and block the http:// page with ERR_BLOCKED_BY_CLIENT, so turn it off.
+options.add_argument('--disable-features=HttpsUpgrades,HttpsFirstModeV2,HttpsFirstBalancedMode,HttpsFirstModeV2ForEngagedSites,HttpsFirstModeIncognito')
+options.add_experimental_option('prefs', {'https_only_mode_enabled': False})
 
 # Instancia um novo driver (Selenium 4+ gerencia o chromedriver automaticamente)
 driver = webdriver.Chrome(options=options)
